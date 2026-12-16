@@ -1,6 +1,6 @@
 ---
 name: iterate
-description: Une itération complète sur un projet - comprendre le code, proposer des évolutions ou des fixs, spécifier, valider avec l'utilisateur, développer, puis livrer un seul commit local prêt à relire.
+description: Une itération complète sur un projet - comprendre le code, proposer des évolutions ou des fixs, spécifier, valider avec l'utilisateur, développer, puis faire relire le diff avant un seul commit local.
 argument-hint: "[sujet, fichier ou ticket - vide pour une revue ouverte]"
 disable-model-invocation: true
 ---
@@ -9,11 +9,11 @@ disable-model-invocation: true
 
 Sujet demandé : $ARGUMENTS
 
-Une session = un périmètre validé = un commit local prêt à relire.
+Une session = un périmètre validé = un diff relu par l'utilisateur = un commit local.
 
 ## Règles
 
-- Deux arrêts obligatoires : **choix du périmètre** (étape 3) et **validation de la spec** (étape 4). À chaque arrêt, termine ton message par la question et attends la réponse. N'enchaîne jamais, même si la suite paraît évidente.
+- Trois arrêts obligatoires : **choix du périmètre** (étape 3), **validation de la spec** (étape 4) et **relecture avant commit** (étape 7). Valider la spec n'autorise pas le commit.
 - Aucun fichier du projet n'est modifié avant l'accord explicite de l'étape 4. Une question ou une remarque n'est pas un accord.
 - Les conventions du projet (CLAUDE.md, README, code existant) priment sur les bonnes pratiques génériques.
 - La spec reste dans la conversation. Ne crée pas de fichier de spec ou de plan dans le repo, sauf si le projet le fait déjà ou si l'utilisateur le demande ou l'évolution actuelle justifie d'initier ou modifier de la doc.
@@ -72,14 +72,15 @@ Discute et ajuste jusqu'à un accord explicite. Si la spec change sur le fond, r
 
 Si une vérification échoue et que tu ne peux pas la corriger dans le périmètre, ne commite pas : montre l'erreur et demande.
 
-## 7. Livrer
+## 7. Faire relire - ARRÊT
 
-Fais **un seul commit local**, avec uniquement les fichiers de l'itération (jamais `git add -A`). Suis le style des messages du repo. Si un fichier contient aussi des modifications antérieures de l'utilisateur, demande avant de le commiter. Ne pousse pas et n'ouvre pas de PR/MR.
+Ne commite pas. Laisse les modifications dans l'arbre de travail et présente un bilan court :
 
-Termine par un bilan court :
-
-- le commit et la branche ;
+- la branche et les fichiers modifiés ;
 - ce qui change, et les écarts éventuels avec la spec ;
 - ce qui a été vérifié, et ce qui ne l'a pas été ;
 - les points à regarder en priorité à la relecture ;
+- le message de commit proposé, dans le style du repo ;
 - les propositions restantes pour une prochaine itération.
+
+Demande à l'utilisateur de relire, puis attends. S'il demande des corrections, fais-les, revérifie et représente ce qui a changé. L'utilisateur peut te demander de commit ou le faire lui, cela dépend.
